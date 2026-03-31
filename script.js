@@ -32,22 +32,22 @@ var questions = [
     spa: {
       title: "A spa or wellness break is your best match",
       text: "You seem to want comfort, recharge time and a little indulgence.",
-      url: "https://girlabouttravel.co.uk/category/reviews/"
+      url: "https://girlabouttravel.co.uk/?ga_exp=wellbeing-travel"
     },
     city: {
       title: "A stylish city break is your best match",
       text: "You want atmosphere, food and plenty to do.",
-      url: "https://girlabouttravel.co.uk/category/travel/"
+      url: "https://girlabouttravel.co.uk/?ga_exp=short-breaks"
     },
     coast: {
       title: "A coastal break would suit you beautifully",
       text: "You are leaning towards sea air, views and slower days.",
-      url: "https://girlabouttravel.co.uk/"
+      url: "https://girlabouttravel.co.uk/?s=seaside"
     },
     country: {
       title: "A countryside escape is your best fit",
       text: "You want a scenic, cosy and restorative break.",
-      url: "https://girlabouttravel.co.uk/"
+      url: "https://girlabouttravel.co.uk/?s=countryside"
     }
   };
   
@@ -63,6 +63,21 @@ var questions = [
   var resultTitleEl = document.getElementById("resultTitle");
   var resultTextEl = document.getElementById("resultText");
   var resultLinkEl = document.getElementById("resultLink");
+
+  resultLinkEl.onclick = function (event) {
+    var url = this.href;
+    if (!url || url === "#") {
+      return;
+    }
+
+    event.preventDefault();
+
+    try {
+      window.top.location.href = url;
+    } catch (error) {
+      window.open(url, "_blank", "noopener");
+    }
+  };
   
   function renderQuestion() {
     var q = questions[currentQuestion];
@@ -127,6 +142,7 @@ var questions = [
     resultTitleEl.innerHTML = results[winner].title;
     resultTextEl.innerHTML = results[winner].text;
     resultLinkEl.href = results[winner].url;
+    resultLinkEl.target = "_top";
     resultEl.hidden = false;
   }
   
